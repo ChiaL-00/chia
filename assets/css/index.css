@@ -642,6 +642,22 @@ html.pt-leaving .work-card { pointer-events: none; }
   display: block;
   will-change: transform;
 }
+/* Laptops */
+@media (min-width: 1280px) and (max-width: 1515px) {
+  .about-right img {
+    top: 60%;
+    left: 50%;
+    height: 70%;
+  }
+}
+/* Small laptops and landscape tablets */
+@media (min-width: 1001px) and (max-width: 1279px) {
+  .about-right img {
+    top: 60%;
+    left: 45%;
+    height: 60%;
+  }
+}
 .about-right .row {
   display: grid;
   grid-template-columns: 130px 1fr;
