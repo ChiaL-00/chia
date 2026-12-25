@@ -1,0 +1,135 @@
+/* ─────────────────────────────────────────────
+   NIGHT SKY for the About section
+   CSS only: no images, no JavaScript.
+   Load after style.css and index.css.
+
+   HTML needed:
+   1. add class "about--sky" to <section id="about">
+   2. .night-sky   as the FIRST child of the section
+   ───────────────────────────────────────────── */
+
+/* Section: re-point the existing tokens so .tag, .title and p turn light by themselves */
+#about.about--sky {
+  --paper:    #08192D;   /* the site's --ink */
+  --ink:      #f5f6f8;   /* the site's --paper */
+  --ink-soft: #b9c3d1;
+  --accent:   #d3dbe6;   /* the site's --accent-soft */
+
+  --shoot-every: 11s;    /* longer = rarer, but also a slower streak */
+
+  position: relative;
+  overflow: hidden;
+  color: var(--ink);
+  background: linear-gradient(#050f1d, #08192D 45%, #15345a 100%);
+}
+#about.about--sky .about-right { background: none; }  /* index.css paints this box; it would cover the sky */
+
+/* Each star is one radial-gradient. Each layer tiles at a different size, so the repeat is hard to spot. */
+.night-sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.night-sky i { position: absolute; inset: 0; }
+
+/* Keep the sky quiet behind the text */
+.night-sky .far, .night-sky .mid, .night-sky .near {
+  -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.22) 44%, #000 60%);
+          mask-image: linear-gradient(90deg, rgba(0,0,0,.22) 44%, #000 60%);
+}
+.night-sky .far {
+  opacity: .85;
+  background-image:
+    radial-gradient(circle at 92px 222px, #a9bdd8 0.5px, transparent 1.1px),
+    radial-gradient(circle at 222px 152px, #f5f6f8 0.8px, transparent 1.4px),
+    radial-gradient(circle at 253px 118px, #d3dbe6 0.5px, transparent 1.1px),
+    radial-gradient(circle at 251px 270px, #a9bdd8 0.8px, transparent 1.4px),
+    radial-gradient(circle at 101px 266px, #a9bdd8 0.6px, transparent 1.2px),
+    radial-gradient(circle at 9px 15px, #a9bdd8 0.8px, transparent 1.4px),
+    radial-gradient(circle at 197px 227px, #f5f6f8 0.5px, transparent 1.1px),
+    radial-gradient(circle at 43px 82px, #f5f6f8 0.5px, transparent 1.1px),
+    radial-gradient(circle at 126px 127px, #ecd6cf 0.5px, transparent 1.1px),
+    radial-gradient(circle at 29px 231px, #d3dbe6 0.6px, transparent 1.2px),
+    radial-gradient(circle at 25px 176px, #f5f6f8 0.8px, transparent 1.4px),
+    radial-gradient(circle at 85px 103px, #d3dbe6 0.8px, transparent 1.4px),
+    radial-gradient(circle at 128px 46px, #d3dbe6 0.6px, transparent 1.2px),
+    radial-gradient(circle at 294px 251px, #f5f6f8 0.8px, transparent 1.4px),
+    radial-gradient(circle at 294px 206px, #ecd6cf 0.6px, transparent 1.2px),
+    radial-gradient(circle at 43px 275px, #ecd6cf 0.8px, transparent 1.4px);
+  background-size: 310px 290px;
+}
+.night-sky .mid {
+  background-image:
+    radial-gradient(circle at 349px 134px, #ecd6cf 1.3px, transparent 1.9px),
+    radial-gradient(circle at 133px 91px, #d3dbe6 0.9px, transparent 1.5px),
+    radial-gradient(circle at 295px 43px, #d3dbe6 1.1px, transparent 1.7px),
+    radial-gradient(circle at 232px 216px, #ecd6cf 1.1px, transparent 1.7px),
+    radial-gradient(circle at 404px 255px, #ecd6cf 1.1px, transparent 1.7px),
+    radial-gradient(circle at 37px 155px, #d3dbe6 1.1px, transparent 1.7px),
+    radial-gradient(circle at 209px 43px, #a9bdd8 1.3px, transparent 1.9px),
+    radial-gradient(circle at 181px 338px, #f5f6f8 0.9px, transparent 1.5px),
+    radial-gradient(circle at 79px 340px, #d3dbe6 1.1px, transparent 1.7px);
+  background-size: 430px 370px;
+  animation: twinkle 5s ease-in-out infinite alternate;
+}
+.night-sky .near {
+  background-image:
+    radial-gradient(circle at 32px 278px, #fff 1.4px, rgba(170,200,240,.28) 2.2px, transparent 7px),
+    radial-gradient(circle at 615px 341px, #fff 2px, rgba(170,200,240,.28) 2.8px, transparent 10px),
+    radial-gradient(circle at 271px 423px, #fff 1.4px, rgba(170,200,240,.28) 2.2px, transparent 7px),
+    radial-gradient(circle at 149px 144px, #fff 1.4px, rgba(170,200,240,.28) 2.2px, transparent 7px),
+    radial-gradient(circle at 414px 104px, #fff 1.4px, rgba(170,200,240,.28) 2.2px, transparent 7px);
+  background-size: 710px 590px;
+  animation: twinkle 3.4s ease-in-out -1.5s infinite alternate;
+}
+
+/* Milky Way: a soft glow, plus dense star dust cut to the same diagonal band */
+.night-sky .milky {
+  inset: -20% -10%;
+  background: linear-gradient(118deg, transparent 50%, rgba(110,150,205,.20) 60%, rgba(200,212,232,.24) 66%, rgba(110,150,205,.20) 72%, transparent 83%);
+  filter: blur(22px);
+}
+.night-sky .dust {
+  opacity: .95;
+  background-image:
+    radial-gradient(circle at 145px 91px, #ecd6cf 0.4px, transparent 1.0px),
+    radial-gradient(circle at 109px 134px, #d3dbe6 0.4px, transparent 1.0px),
+    radial-gradient(circle at 64px 50px, #ecd6cf 0.5px, transparent 1.1px),
+    radial-gradient(circle at 104px 59px, #ecd6cf 0.7px, transparent 1.3px),
+    radial-gradient(circle at 148px 19px, #d3dbe6 0.5px, transparent 1.1px),
+    radial-gradient(circle at 162px 137px, #ecd6cf 0.5px, transparent 1.1px),
+    radial-gradient(circle at 22px 10px, #ecd6cf 0.5px, transparent 1.1px),
+    radial-gradient(circle at 24px 109px, #f5f6f8 0.4px, transparent 1.0px),
+    radial-gradient(circle at 153px 52px, #ecd6cf 0.4px, transparent 1.0px),
+    radial-gradient(circle at 18px 70px, #ecd6cf 0.4px, transparent 1.0px),
+    radial-gradient(circle at 87px 83px, #d3dbe6 0.5px, transparent 1.1px),
+    radial-gradient(circle at 136px 133px, #a9bdd8 0.5px, transparent 1.1px),
+    radial-gradient(circle at 82px 142px, #ecd6cf 0.4px, transparent 1.0px),
+    radial-gradient(circle at 59px 98px, #ecd6cf 0.5px, transparent 1.1px),
+    radial-gradient(circle at 115px 35px, #ecd6cf 0.5px, transparent 1.1px),
+    radial-gradient(circle at 65px 14px, #f5f6f8 0.7px, transparent 1.3px);
+  background-size: 170px 150px;
+  -webkit-mask-image: linear-gradient(118deg, transparent 55%, #000 66%, transparent 78%);
+          mask-image: linear-gradient(118deg, transparent 55%, #000 66%, transparent 78%);
+}
+
+/* Shooting star: crosses in about a second, then waits */
+.night-sky .shooting {
+  inset: 7% auto auto 92%; width: 170px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, #fff, rgba(211,219,230,.5) 25%, transparent);
+  rotate: -28deg; opacity: 0;
+  animation: shoot var(--shoot-every) linear 2s infinite;
+}
+@keyframes twinkle { from { opacity: .4; } to { opacity: 1; } }
+@keyframes shoot {
+  0% { transform: translateX(0); opacity: 0; }
+  2% { opacity: 1; }
+  9% { transform: translateX(-620px); opacity: 0; }
+  100% { transform: translateX(-620px); opacity: 0; }
+}
+
+@media (max-width: 1000px) {
+  .night-sky .far, .night-sky .mid, .night-sky .near {
+    -webkit-mask-image: linear-gradient(rgba(0,0,0,.15) 60%, #000 70%);
+            mask-image: linear-gradient(rgba(0,0,0,.15) 60%, #000 70%);
+  }
+  .night-sky .dust { opacity: .3; }
+  .night-sky .shooting { top: 66%; }  /* below the text, by the drawing */
+}
+@media (prefers-reduced-motion: reduce) { .night-sky .mid, .night-sky .near, .night-sky .shooting { animation: none; } }
