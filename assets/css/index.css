@@ -1037,7 +1037,7 @@ footer { padding: 1.75rem 0; background: var(--ink); }
   .work-card.feature .thumb img { position: static; height: auto; object-fit: unset; }
   .work-card.feature .body { padding: 2rem 1.75rem; min-height: 0; }
   .about-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
-  .about-right { display: block; overflow: hidden; }
+  .about-right { display: block; }
   .about-right img { position: static; transform: none; width: 100%; height: auto; }
   .side-grid { grid-template-columns: 1fr; }
   .contact .container { grid-template-columns: 1fr; gap: 2.5rem; }

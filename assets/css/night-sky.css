@@ -20,7 +20,7 @@
   position: relative;
   overflow: hidden;
   color: var(--ink);
-  background: linear-gradient(#050f1d, #08192D 45%, #15345a 100%);
+  background: linear-gradient(#330B1D, #08192D 45%, #15345a 100%);
 }
 #about.about--sky .about-right { background: none; }  /* index.css paints this box; it would cover the sky */
 
@@ -124,7 +124,18 @@
   100% { transform: translateX(-620px); opacity: 0; }
 }
 
+/* Floating drawing: a slow drift and a slow tilt. The different durations keep the motion from looking looped. */
+#about.about--sky .about-right img {
+  transform-origin: 0 0;  /* index.css centres the drawing with translate(-50%, -50%), so this is its middle */
+  animation:
+    float-drift 9s ease-in-out infinite alternate,
+    float-tilt 7.5s ease-in-out infinite alternate;
+}
+@keyframes float-drift { from { translate: 0 10px; } to { translate: 4px -12px; } }
+@keyframes float-tilt { from { rotate: -1.5deg; } to { rotate: 1.5deg; } }
+
 @media (max-width: 1000px) {
+  #about.about--sky .about-right img { transform-origin: center; }  /* no translate at this size */
   .night-sky .far, .night-sky .mid, .night-sky .near {
     -webkit-mask-image: linear-gradient(rgba(0,0,0,.15) 60%, #000 70%);
             mask-image: linear-gradient(rgba(0,0,0,.15) 60%, #000 70%);
@@ -132,4 +143,7 @@
   .night-sky .dust { opacity: .3; }
   .night-sky .shooting { top: 66%; }  /* below the text, by the drawing */
 }
-@media (prefers-reduced-motion: reduce) { .night-sky .mid, .night-sky .near, .night-sky .shooting { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .night-sky .mid, .night-sky .near, .night-sky .shooting,
+  #about.about--sky .about-right img { animation: none; }
+}
