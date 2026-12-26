@@ -1,6 +1,6 @@
 /* ─────────────────────────────────────────────
    NIGHT SKY for the About section
-   CSS only: no images, no JavaScript.
+   The section is light by default. index.js adds .is-night once its top reaches the top of the screen.
    Load after style.css and index.css.
 
    HTML needed:
@@ -8,24 +8,32 @@
    2. .night-sky   as the FIRST child of the section
    ───────────────────────────────────────────── */
 
-/* Section: re-point the existing tokens so .tag, .title and p turn light by themselves */
 #about.about--sky {
-  --paper:    #08192D;   /* the site's --ink */
-  --ink:      #f5f6f8;   /* the site's --paper */
-  --ink-soft: #b9c3d1;
-  --accent:   #d3dbe6;   /* the site's --accent-soft */
-
   --shoot-every: 11s;    /* longer = rarer, but also a slower streak */
+  --nightfall: .9s;      /* how long the switch takes */
 
   position: relative;
   overflow: hidden;
-  color: var(--ink);
-  background: linear-gradient(#330B1D, #08192D 45%, #15345a 100%);
 }
+/* Night: re-point the existing tokens so .tag, .title and p turn light by themselves */
+#about.about--sky.is-night {
+  --ink:      #f5f6f8;   /* the site's --paper */
+  --ink-soft: #b9c3d1;
+  --accent:   #d3dbe6;   /* the site's --accent-soft */
+  color: var(--ink);     /* .title has no colour of its own, so it inherits this */
+}
+/* The text switches quickly, partway through the fade, so it stays readable */
+#about.about--sky :is(.tag, .title, p) { transition: color calc(var(--nightfall) / 3) calc(var(--nightfall) / 5); }
 #about.about--sky .about-right { background: none; }  /* index.css paints this box; it would cover the sky */
 
 /* Each star is one radial-gradient. Each layer tiles at a different size, so the repeat is hard to spot. */
-.night-sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.night-sky {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  background: linear-gradient(#330B1D, #08192D 45%, #15345a 100%);
+  opacity: 0;
+  transition: opacity var(--nightfall) ease;
+}
+.is-night .night-sky { opacity: 1; }
 .night-sky i { position: absolute; inset: 0; }
 
 /* Keep the sky quiet behind the text */

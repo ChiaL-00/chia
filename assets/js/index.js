@@ -19,6 +19,16 @@ const onScroll = () => {
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
+// About turns to night once its top reaches the top of the screen, and back to light above that
+const about = document.getElementById('about');
+const updateSky = () => {
+  // 1px of slack: the About link can land a fraction of a pixel short
+  about.classList.toggle('is-night', about.getBoundingClientRect().top <= 1);
+};
+window.addEventListener('scroll', updateSky, { passive: true });
+window.addEventListener('resize', updateSky);
+updateSky();
+
 const copyBtn = document.querySelector('.copy-email-btn');
 if (copyBtn) {
   copyBtn.addEventListener('click', () => {
