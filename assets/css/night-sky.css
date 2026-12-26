@@ -142,8 +142,25 @@
 @keyframes float-drift { from { translate: 0 10px; } to { translate: 4px -12px; } }
 @keyframes float-tilt { from { rotate: -1.5deg; } to { rotate: 1.5deg; } }
 
+/* Weightless pasta: three slow movements at different speeds, so the path never looks looped.
+   Its size and position are in index.css. */
+.about-pasta {
+  --walk: 40px;   /* how far it wanders sideways */
+  --hop: 47px;    /* how high it floats */
+  --tip: 36deg;   /* how far it tilts each way */
+  margin-bottom: 5px;
+  animation:
+    pasta-walk 19s ease-in-out infinite alternate,
+    pasta-hop 11s ease-in-out infinite alternate,
+    pasta-tip 14s ease-in-out infinite alternate;
+}
+@keyframes pasta-walk { to { transform: translateX(var(--walk)); } }
+@keyframes pasta-hop { to { translate: 0 calc(var(--hop) * -1); } }
+@keyframes pasta-tip { from { rotate: calc(var(--tip) * -1); } to { rotate: var(--tip); } }
+
 @media (max-width: 1000px) {
   #about.about--sky .about-right img { transform-origin: center; }  /* no translate at this size */
+  .about-pasta { --walk: 86px; --hop: 22px; --tip: 10deg; margin-bottom: -15px; }
   .night-sky .far, .night-sky .mid, .night-sky .near {
     -webkit-mask-image: linear-gradient(rgba(0,0,0,.15) 60%, #000 70%);
             mask-image: linear-gradient(rgba(0,0,0,.15) 60%, #000 70%);
@@ -153,5 +170,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .night-sky .mid, .night-sky .near, .night-sky .shooting,
-  #about.about--sky .about-right img { animation: none; }
+  #about.about--sky .about-right img, .about-pasta { animation: none; }
 }
