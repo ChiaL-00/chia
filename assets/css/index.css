@@ -657,7 +657,7 @@ html.pt-leaving .work-card { pointer-events: none; }
   position: absolute;
   left: -30px;
   bottom: 0;
-  width: 200px;
+  width: 180px;
   height: auto;
   pointer-events: none;
 }
@@ -668,7 +668,7 @@ html.pt-leaving .work-card { pointer-events: none; }
     left: 50%;
     height: 70%;
   }
-  .about-pasta { left: -27px; width: 180px; }
+  .about-pasta { left: -27px; width: 162px; }
 }
 /* Small laptops and landscape tablets */
 @media (min-width: 1001px) and (max-width: 1279px) {
@@ -677,7 +677,7 @@ html.pt-leaving .work-card { pointer-events: none; }
     left: 45%;
     height: 60%;
   }
-  .about-pasta { left: -21px; width: 140px; }
+  .about-pasta { left: -21px; width: 126px; }
 }
 .about-right .row {
   display: grid;
@@ -1060,7 +1060,7 @@ footer { padding: 1.75rem 0; background: var(--ink); }
   .about-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
   .about-right { display: block; }
   .about-right img { position: static; transform: none; width: 100%; height: auto; }
-  .about-pasta { z-index: 1; left: -10px; bottom: calc(60vw + 7px); width: 150px; }  /* 241px on a 390px phone; vw because the drawing below it grows with the screen. z-index: in front of the drawing, still behind the text */
+  .about-pasta { z-index: 1; left: -10px; bottom: calc(65vw + 7px); width: 110px; }  /* 241px on a 390px phone; vw because the drawing below it grows with the screen. z-index: in front of the drawing, still behind the text */
   .side-grid { grid-template-columns: 1fr; }
   .contact .container { grid-template-columns: 1fr; gap: 2.5rem; }
   .container { padding: 0 1.5rem; }
