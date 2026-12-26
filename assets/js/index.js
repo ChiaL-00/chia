@@ -1,5 +1,21 @@
 const nav = document.getElementById('siteNav');
-const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+let lastY = window.scrollY;
+const onScroll = () => {
+  // Clamp so the rubber-band bounce at either end doesn't read as a direction change
+  const maxY = document.documentElement.scrollHeight - window.innerHeight;
+  const y = Math.max(0, Math.min(window.scrollY, maxY));
+  nav.classList.toggle('scrolled', y > 8);
+
+  // Fade out scrolling down, back in scrolling up; always shown near the top
+  if (y <= 80) {
+    nav.classList.remove('nav--faded');
+  } else if (Math.abs(y - lastY) < 6) {
+    return; // ignore tiny jitters; lastY stays put so slow scrolls still add up
+  } else {
+    nav.classList.toggle('nav--faded', y > lastY);
+  }
+  lastY = y;
+};
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 

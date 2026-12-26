@@ -70,12 +70,20 @@ nav.site-nav {
   -webkit-backdrop-filter: blur(10px);
   border-bottom: none;
   box-shadow: none;
-  transition: box-shadow 0.3s ease, padding 0.3s ease;
+  transition: box-shadow 0.3s ease, padding 0.3s ease, margin 0.3s ease, opacity 0.3s ease;
 }
 nav.site-nav.scrolled {
   box-shadow: 0 1px 0 var(--rule);
   padding-top: 1rem;
   padding-bottom: 1rem;
+  /* Gives back the height lost from the padding, so the page doesn't shift
+     (a shift would read as scrolling up and bring the faded nav back) */
+  margin-bottom: 0.8rem;
+}
+/* Faded while scrolling down (index.js); stays visible for keyboard focus */
+nav.site-nav.nav--faded:not(:has(:focus-visible)) {
+  opacity: 0;
+  pointer-events: none;
 }
 .nav-logo {
   font-family: var(--serif);
@@ -1048,6 +1056,7 @@ footer { padding: 1.75rem 0; background: var(--ink); }
   .archive-card .arrow { justify-self: start; }
   .head-inline .caption { text-align: left; flex-basis: 100%; }
   nav.site-nav { padding: 1rem 1.25rem; }
+  nav.site-nav.scrolled { margin-bottom: 0; } /* padding doesn't shrink here */
   .nav-links { gap: 1.25rem; }
   .nav-links a { font-size: var(--text-xs); letter-spacing: 0.1em; }
   .footer-inner { flex-direction: column; gap: 0.6rem; align-items: flex-start; }
